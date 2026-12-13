@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sui's workshop</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css">
+<style>
+  :root { --ink:#111; --line:#cfd4dc; --bg:#fff; --soft:#f4f6f9; --accent:#0b4fb3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg);
+         display:grid; grid-template-columns:290px 1fr; grid-template-rows:auto 1fr; height:100vh; }
+  a { color:var(--accent); }
+  header { grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:2px solid var(--ink); }
+  header h1 { margin:0; font-size:20px; cursor:pointer; }
+  header .crumb { flex:1; font-weight:600; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  header button { font:inherit; font-weight:700; padding:6px 12px; border:2px solid var(--ink); background:#fff; color:var(--ink);
+                  border-radius:6px; cursor:pointer; }
+  header button:hover { background:#ffe94d; }
+  header .pos { font-variant-numeric:tabular-nums; font-weight:600; }
+  nav { overflow:auto; border-right:2px solid var(--line); padding:8px 0 40px; background:var(--soft); }
+  nav .g { margin:10px 0 2px; padding:4px 14px; font-weight:800; cursor:pointer; border-left:6px solid var(--c); }
+  nav .p { display:block; padding:3px 14px 3px 26px; color:var(--ink); text-decoration:none; cursor:pointer; }
+  nav .p:hover, nav .g:hover { background:#ffe94d; }
+  nav .on { background:var(--ink) !important; color:#fff !important; }
+  nav .lock { font-size:12px; }
+  main { overflow:auto; position:relative; }
+  body.focus { grid-template-columns:0 1fr; }
+  body.focus nav { display:none; }
+
+  .home, .group { max-width:1100px; margin:0 auto; padding:24px; }
+  .home > p.intro { font-size:19px; max-width:760px; }
+  section.gsec { margin:28px 0; }
+  section.gsec h2 { margin:0 0 4px; padding-left:10px; border-left:8px solid var(--c); cursor:pointer; }
+  section.gsec > p { margin:0 0 12px; max-width:760px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; }
+  .tile { border:2px solid var(--ink); border-top:8px solid var(--c); border-radius:8px; padding:10px 12px; background:#fff; cursor:pointer; }
+  .tile:hover { background:#fffbd6; }
+  .tile h3 { margin:0 0 4px; font-size:17px; }
+  .tile p { margin:0; font-size:14.5px; }
+  .tile .kinds { margin-top:8px; display:flex; flex-wrap:wrap; gap:4px; }
+  .kind { font-size:12px; font-weight:700; padding:1px 7px; border-radius:10px; border:1.5px solid var(--ink); background:#fff; }
+  .kind.page { background:#d9f99d; }
+  .kind.readme { background:#e0e7ff; }
+  .kind.priv { background:#fde68a; }
+  .group h1 { border-left:10px solid var(--c); padding-left:12px; }
+  .group > p { font-size:19px; max-width:760px; }
+
+  .proj { display:flex; flex-direction:column; height:100%; }
+  .proj .top { padding:12px 18px 0; border-bottom:2px solid var(--line); border-top:8px solid var(--c); }
+  .proj .top h2 { margin:0; }
+  .proj .top p { margin:2px 0 8px; max-width:900px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; align-items:flex-end; }
+  .tabs button { font:inherit; font-weight:700; padding:6px 12px; border:2px solid var(--ink); border-bottom:none; border-radius:6px 6px 0 0;
+                 background:#fff; color:var(--ink); cursor:pointer; }
+  .tabs button.on { background:var(--ink); color:#fff; }
+  .tabs .ext { margin-left:auto; padding:6px 4px; font-weight:600; }
+  .view { flex:1; min-height:0; position:relative; }
+  .view iframe { width:100%; height:100%; border:0; display:block; background:#fff; }
+  .view .md { max-width:960px; margin:0 auto; padding:24px; }
+  .view .md.markdown-body { color:#111; }
+  .private { max-width:700px; margin:40px auto; padding:24px; border:2px dashed var(--ink); border-radius:10px; font-size:18px; }
+
+  #pages-version { color:#111 !important; background:#fff !important; border:1px solid #111; }
+  @media (max-width: 760px) {
+    body { grid-template-columns:1fr; grid-template-rows:auto auto 1fr; }
+    nav { max-height:30vh; border-right:none; border-bottom:2px solid var(--line); }
+    body.focus nav { display:none; }
+    header .crumb { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="home">Sui's workshop</h1>
+  <div class="crumb" id="crumb"></div>
+  <button id="prev" title="Previous (left arrow)">&larr; Back</button>
+  <span class="pos" id="pos"></span>
+  <button id="next" title="Next (right arrow)">Next &rarr;</button>
+  <button id="focus" title="Hide the list (F)">Focus</button>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="version.js"></script>
+</body>
+</html>
