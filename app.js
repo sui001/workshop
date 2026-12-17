@@ -108,7 +108,8 @@
       main.innerHTML = '<div class="proj" style="--c:' + g2.colour + '"><div class="top"><h2>' + esc(p.title) + "</h2><p>" +
         esc(p.blurb || "") + '</p><div class="tabs">' + tabs + ext + '</div></div><div class="view" id="view"></div></div>';
       var view = $("view");
-      if (p.private) view.innerHTML = '<div class="private">&#128274; This one lives in a private repo, so its details are not on this page. Ask me and I will show you.</div>';
+      if (p.private) view.innerHTML = '<div class="private">&#128274; This one lives in a private repo, so its details are not on this page. Ask me and I will show you.' +
+        (p.locked || []).map(function (l) { return '<p><a class="lockedlink" target="_blank" rel="noopener" href="' + esc(l.url) + '">&#128274; ' + esc(l.label) + ' &#8599;</a><br><small>Opens only for Sui (needs Sui\'s sign-in).</small></p>'; }).join("") + "</div>";
       else if (cur.page) view.innerHTML = '<iframe src="' + esc(cur.page) + '" allow="fullscreen; autoplay; microphone; camera"></iframe>';
       else renderReadme(view, cur.readme, cur.path);
     } else {

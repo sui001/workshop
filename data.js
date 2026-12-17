@@ -3,6 +3,7 @@
 //   { label, page: "https://..." }            a live page (build guide, visualisation), shown in a frame
 //   { label, readme: "repo", path: "dir/" }   a README from GitHub, rendered here (path optional)
 // `private: true` shows the card but not the contents (the repo is private on GitHub).
+// `locked: [{ label, url }]` on a private project adds links that only open for Sui (e.g. a claude.ai page).
 window.SITE = {
   title: "Sui's workshop",
   intro:
@@ -242,7 +243,8 @@ window.SITE = {
       colour: "#7e22ce",
       blurb: "Creatures still on paper.",
       projects: [
-        { id: "remanence", title: "Remanence", private: true, blurb: "Idea stage, notes only." },
+        { id: "remanence", title: "Remanence", private: true, blurb: "A touch frame that writes into old 1970s magnetic core memory. Wiring drawn up, parts on the way.",
+          locked: [{ label: "Build plan", url: "https://claude.ai/artifact/QxLyGvj1oC7uSpJTseoKdk" }] },
         { id: "haustorium", title: "Haustorium", private: true, blurb: "Idea stage, notes only." },
       ],
     },
