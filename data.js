@@ -247,6 +247,7 @@ window.SITE = {
           locked: [{ label: "Build plan", url: "https://claude.ai/artifact/QxLyGvj1oC7uSpJTseoKdk" }] },
         { id: "haustorium", title: "Haustorium", private: true, blurb: "Idea stage, notes only." },
         { id: "fanbase", title: "Fan Base", private: true, blurb: "A big, ugly wall of salvaged computer fans. Idea stage, notes only." },
+        { id: "constellation", title: "Constellation", private: true, blurb: "A ceiling of lights where one bright line slowly draws itself across a turning night sky. Working simulation, no hardware yet." },
       ],
     },
     {
