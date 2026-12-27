@@ -246,6 +246,7 @@ window.SITE = {
         { id: "remanence", title: "Remanence", private: true, blurb: "A touch frame that writes into old 1970s magnetic core memory. The first core now reads and writes on the bench.",
           locked: [{ label: "Build plan", url: "https://claude.ai/artifact/QxLyGvj1oC7uSpJTseoKdk" }] },
         { id: "haustorium", title: "Haustorium", private: true, blurb: "Idea stage, notes only." },
+        { id: "fanbase", title: "Fan Base", private: true, blurb: "A big, ugly wall of salvaged computer fans. Idea stage, notes only." },
       ],
     },
     {
